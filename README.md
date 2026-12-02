@@ -30,7 +30,6 @@ speed and chute command seen in the simulation comes from the controller.
 | Controller | Siemens S7-1500, CPU 1513-1 PN |
 | Engineering tool | TIA Portal |
 | Programming language | SCL |
-| Simulation | Open Industry Project |
 | PLC interface | Carrier ID, carrier phase, actual speed, encoder ticks, encoder 100 mm pulse, home signal |
 | PLC outputs | Main motor, main speed command, per-chute commands |
 
@@ -66,12 +65,14 @@ Chute outputs and diagnostics are exchanged through a central state data block.
 | ![Sorting in action](04-sorting-in-action.png) | ![Live monitoring](05-live-plc-monitoring.png) |
 | Sorting in action | Live PLC values in online monitoring |
 
-## Tools
+## Concept Visualization
 
-- Siemens TIA Portal, S7-1500 (CPU 1513-1 PN)
-- SCL (Structured Control Language)
-- Open Industry Project (simulation)
-- CapCut (demo video editing)
+Illustrative images showing how the simulated system could look in a real
+facility. These are **concept visualizations, not photos of an installed system**.
+
+![Concept 1](real-world-concept-01.jpg)
+![Concept 2](real-world-concept-02.jpg)
+![Concept 3](real-world-concept-03.jpg)
 
 ## Challenges
 
