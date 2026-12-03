@@ -27,11 +27,37 @@ speed and chute command seen in the simulation comes from the controller.
 | Sorter type | Cross belt (carrier-based) |
 | Induction | 4 induction lines feeding the main conveyor |
 | Outlets | 8 chutes (4 right, 4 left) |
+| Main line length | 22.0 m |
+| Carriers | 70 (pitch 0.600 m, closed loop ≈ 42 m) |
+| Sorter speed | 1.20 m/s |
+| Max theoretical throughput | 7,200 parcels/hour (all carriers occupied) |
+| Assumed operating range | 5,400–6,120 parcels/hour (75–85% carrier occupancy) |
 | Controller | Siemens S7-1500, CPU 1513-1 PN |
 | Engineering tool | TIA Portal |
 | Programming language | SCL |
 | PLC interface | Carrier ID, carrier phase, actual speed, encoder ticks, encoder 100 mm pulse, home signal |
 | PLC outputs | Main motor, main speed command, per-chute commands |
+
+## Throughput
+
+Capacity follows from the sorter speed and the carrier pitch (configuration parameters):
+
+```
+Carrier rate     = v_sorter / Carrier_Pitch
+                 = 1.20 m/s / 0.600 m
+                 = 2 carriers/s
+
+Max throughput   = 2 carriers/s × 3600 s/h
+                 = 7,200 parcels/hour   (every carrier occupied)
+
+Operating range  = 7,200 × (0.75 to 0.85)
+                 = 5,400 to 6,120 parcels/hour
+```
+
+The 7,200 parcels/hour figure is a theoretical design limit. The 75–85% carrier
+occupancy used for the operating range is an assumption, not a measured value.
+Running two or more of the four induction lines in parallel is intended to supply
+the sorter at this rate.
 
 ## Program architecture
 
